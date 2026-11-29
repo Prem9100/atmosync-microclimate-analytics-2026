@@ -57,6 +57,20 @@ SELECT
         - p.SOURCE_PRICE_PER_KG
         AS PRICE_DIFFERENCE_PER_KG,
 
+    CASE
+        WHEN p.SOURCE_PRICE_PER_KG IS NULL
+          OR p.SOURCE_PRICE_PER_KG = 0
+        THEN NULL
+        ELSE ROUND(
+            (
+                (p.DESTINATION_PRICE_PER_KG
+                    - p.SOURCE_PRICE_PER_KG)
+                / p.SOURCE_PRICE_PER_KG
+            ) * 100,
+            2
+        )
+    END AS PRICE_SPREAD_PERCENT,
+
     s.QUANTITY_KG,
     s.AVG_RISK_SCORE,
     s.RISK_LEVEL,
