@@ -1,0 +1,16 @@
+-- Week 3 Day 4 - Superset Price Spread Percentage
+-- Purpose: Compare commodity price spread percentages
+-- between Hyderabad and Vijayawada.
+
+SELECT
+    PRICE_DATE,
+    COMMODITY,
+    SOURCE_MARKET,
+    DESTINATION_MARKET,
+    SOURCE_PRICE_PER_KG,
+    DESTINATION_PRICE_PER_KG,
+    PRICE_DIFFERENCE_PER_KG,
+    PRICE_SPREAD_PERCENT,
+    ARBITRAGE_STATUS
+FROM ATMOSYNC_DB.RAW.COMMODITY_ARBITRAGE_ANALYTICS
+ORDER BY PRICE_DATE, COMMODITY;
