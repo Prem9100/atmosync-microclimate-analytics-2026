@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from .api_analytics import get_arbitrage_analytics
 
@@ -10,6 +11,17 @@ app = FastAPI(
     title="AtmoSync Analytics API",
     description="FastAPI backend for AtmoSync analytics and dashboard integration.",
     version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
