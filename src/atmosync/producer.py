@@ -25,7 +25,7 @@ def delivery_report(error, message):
     """Handle Kafka message delivery result."""
 
     if error is not None:
-        logger.error("Kafka delivery failed: %s", error)
+        logger.error("Delivery failed: Kafka message delivery error: %s", error)
         return
 
     logger.info(
