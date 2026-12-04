@@ -1,5 +1,4 @@
-
-import json
+﻿import json
 import logging
 from pathlib import Path
 
@@ -75,14 +74,14 @@ def main():
     consumer = Consumer({
         "bootstrap.servers": KAFKA_BOOTSTRAP_SERVERS,
         "group.id": KAFKA_GROUP_ID,
-        "auto.offset.reset": "earliest",
+        "auto.offset.reset": "latest",
         "enable.auto.commit": False,
     })
 
     consumer.subscribe([KAFKA_TOPIC])
 
     logging.info(
-        "Consuming Kafka topic %s and writing to Snowflake",
+        "Consuming new messages from Kafka topic %s",
         KAFKA_TOPIC
     )
 
@@ -114,7 +113,10 @@ def main():
 
             consumer.commit(message=msg, asynchronous=False)
 
-            logging.info("Inserted sensor event %s", event["event_id"])
+            logging.info(
+                "Inserted sensor event %s",
+                event["event_id"]
+            )
 
     except KeyboardInterrupt:
         logging.info("Stopping Snowflake consumer")
