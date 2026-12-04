@@ -1,4 +1,4 @@
-from src.atmosync.analyze_commodity_trends import (
+﻿from src.atmosync.analyze_commodity_trends import (
     calculate_price_trends,
     load_prices,
 )
@@ -8,14 +8,14 @@ def test_load_prices_returns_records():
     rows = load_prices()
 
     assert rows
-    assert len(rows) == 30
+    assert len(rows) == 100
 
 
 def test_calculate_price_trends_returns_expected_records():
     rows = load_prices()
     trends = calculate_price_trends(rows)
 
-    assert len(trends) == 24
+    assert len(trends) == 94
 
 
 def test_avocado_hyderabad_first_trend():
