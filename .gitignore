@@ -29,3 +29,6 @@ data/raw/*.csv
 
 # Project egg-info
 src/atmosync_week1.egg-info/
+# Node.js dependencies and build output
+node_modules/
+dist/
